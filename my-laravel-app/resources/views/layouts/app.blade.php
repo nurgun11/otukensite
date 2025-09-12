@@ -58,9 +58,9 @@
                         <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium relative">
                             <i class="fas fa-shopping-cart"></i>
                             <span class="ml-1">Корзина</span>
-                            @if(session('cart_count', 0) > 0)
+                            @if($cartCount > 0)
                                 <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                                    {{ session('cart_count', 0) }}
+                                    {{ $cartCount }}
                                 </span>
                             @endif
                         </a>
@@ -124,8 +124,13 @@
                     <a href="{{ route('shop.index') }}" class="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium {{ request()->routeIs('shop.*') ? 'text-blue-600 bg-blue-50' : '' }}">
                         Магазин
                     </a>
-                    <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium">
+                    <a href="{{ route('cart.index') }}" class="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium relative">
                         <i class="fas fa-shopping-cart mr-2"></i>Корзина
+                        @if($cartCount > 0)
+                            <span class="absolute top-2 right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                                {{ $cartCount }}
+                            </span>
+                        @endif
                     </a>
                     
                     @auth
