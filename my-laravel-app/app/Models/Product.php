@@ -22,13 +22,13 @@ class Product extends Model
         'featured_image',
         'gallery',
         'status',
-        'category_id'
+        'category_id',
     ];
 
     protected $casts = [
         'gallery' => 'array',
         'price' => 'decimal:2',
-        'sale_price' => 'decimal:2'
+        'sale_price' => 'decimal:2',
     ];
 
     public function category(): BelongsTo
@@ -36,13 +36,13 @@ class Product extends Model
         return $this->belongsTo(ProductCategory::class, 'category_id');
     }
 
-    public function orderItems(): HasMany
-    {
-        return $this->hasMany(OrderItem::class);
-    }
-
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class);
+    }
+
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
     }
 }

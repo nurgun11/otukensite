@@ -14,14 +14,19 @@ class Post extends Model
 
     protected $fillable = [
         'title',
-        'slug', 
+        'slug',
         'content',
         'excerpt',
         'featured_image',
         'status',
         'author_id',
-        'category_id'
+        'category_id',
     ];
+
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_id');
+    }
 
     public function category(): BelongsTo
     {
@@ -35,11 +40,6 @@ class Post extends Model
 
     public function tags(): BelongsToMany
     {
-        return $this->belongsToMany(Tag::class);
-    }
-
-    public function author(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'author_id');
+        return $this->belongsToMany(Tag::class, 'post_tag');
     }
 }

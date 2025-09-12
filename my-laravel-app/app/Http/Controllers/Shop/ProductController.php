@@ -11,26 +11,24 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::where('status', 'active')
-            ->with('category')
-            ->latest()
+        $products = Product::with('category')
+            ->where('status', 'active')
             ->paginate(12);
-
-        $categories = ProductCategory::withCount('products')->get();
-
+            
+        $categories = ProductCategory::all();
+        
         return view('shop.index', compact('products', 'categories'));
     }
 
     public function show(Product $product)
     {
-        $product->load('category');
-        
+        // Получаем похожие товары
         $relatedProducts = Product::where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->where('status', 'active')
             ->limit(4)
             ->get();
-
+            
         return view('shop.product', compact('product', 'relatedProducts'));
     }
 }

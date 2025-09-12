@@ -15,13 +15,8 @@ class ProductCategory extends Model
         'name',
         'slug',
         'description',
-        'parent_id'
+        'parent_id',
     ];
-
-    public function products(): HasMany
-    {
-        return $this->hasMany(Product::class, 'category_id');
-    }
 
     public function parent(): BelongsTo
     {
@@ -31,5 +26,10 @@ class ProductCategory extends Model
     public function children(): HasMany
     {
         return $this->hasMany(ProductCategory::class, 'parent_id');
+    }
+
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class, 'category_id');
     }
 }
