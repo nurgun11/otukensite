@@ -5,8 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Blog\PostController;
 use App\Http\Controllers\Blog\CategoryController;
 use App\Http\Controllers\Blog\CommentController;
-use App\Http\Controllers\Shop\ProductController;
-use App\Http\Controllers\Shop\CategoryController as ShopCategoryController;
+use App\Http\Controllers\Shop\ShopController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\OrderController;
 use App\Http\Controllers\Shop\CheckoutController;
@@ -34,9 +33,8 @@ Route::prefix('blog')->name('blog.')->group(function () {
 
 // Магазин
 Route::prefix('shop')->name('shop.')->group(function () {
-    Route::get('/', [ProductController::class, 'index'])->name('index');
-    Route::get('/{product:slug}', [ProductController::class, 'show'])->name('product');
-    Route::get('/category/{category:slug}', [ShopCategoryController::class, 'show'])->name('category');
+    Route::get('/', [ShopController::class, 'index'])->name('index');
+    Route::get('/{product:slug}', [ShopController::class, 'show'])->name('show');
     
     // Заказы
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
@@ -51,8 +49,8 @@ Route::prefix('shop')->name('shop.')->group(function () {
 // Корзина (отдельно от shop)
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
-    Route::post('/add', [CartController::class, 'add'])->name('add');
-    Route::put('/update', [CartController::class, 'update'])->name('update');
-    Route::delete('/remove', [CartController::class, 'remove'])->name('remove');
+    Route::post('/add/{product}', [CartController::class, 'add'])->name('add');
+    Route::patch('/update/{item}', [CartController::class, 'update'])->name('update');
+    Route::delete('/remove/{item}', [CartController::class, 'remove'])->name('remove');
     Route::delete('/clear', [CartController::class, 'clear'])->name('clear');
 });
